@@ -1,30 +1,31 @@
 # 四大核心 Web 游戏作品集与源码仓库 · Playable Games Gallery
 
 > **统一在线展厅（GitHub Pages）**：https://potato-wu.github.io/games/  
-> **作者**：吴杰涛（Wu Jietao · [@Potato-WU](https://github.com/Potato-WU)） · [个人在线互动主页](https://potato-wu.github.io/wakeathon-2027/)
+> **作者**：吴杰涛（Wu Jietao · [@Potato-WU](https://github.com/Potato-WU)） · [交互式个人网页简历](https://potato-wu.github.io/interactive-resume/)
 
-本仓库统一整理并开源了 **4 款可直接在浏览器试玩的 Web 游戏作品及其完整模块化源码**——涵盖 **Three.js / WebGL2 3D 非对称追逃**、**名画入画轻交互（单人版 & 双人同屏版，抖音官方已上线）** 以及 **50 关硬核像素动作肉鸽**。所有游戏均已将源码整理为 GitHub 可直接高亮阅读的 `src/` 目录，同时保留零安装在线直玩入口与确定性构建/校验脚本。
+本仓库统一整理并开源了核心可直接在浏览器试玩的 Web 游戏作品及其完整模块化源码，并按荣誉与体验优先级排列：**《星跃远征：天仪突围》v11（第一届 T-Rex 杯 MVP）**、**《拯救梵高》单人版/双人版（抖音「头号玩家」最佳创意与灵感奖提名，双版上线抖音）**、**《西行·迷踪》V8.4.0（185 FPS WebGL2 3D 追逃）**，并集成在线直玩入口 **《智驾突围 · CyberDrive》（285/285 单测全绿）**。
 
 ---
 
 ## 作品总览、源码入口与一键直玩
 
-| # | 作品 | 技术栈与定位 | 在线试玩 | 源码目录 | 作品文档 |
+| # | 作品 | 技术栈与亮点定位 | 在线试玩 | 源码目录 | 作品文档 |
 | :-: | --- | --- | --- | --- | --- |
-| **01** | **《西行·迷踪》V8.4.0** | Three.js / WebGL2 3D 非对称追逃 · 桌面 **185 FPS** (`gl.getError === 0`) | [▶ 立即试玩](https://potato-wu.github.io/games/xixing-mizong/) | [`xixing-mizong/src/`](./xixing-mizong/src/README.md) | [README](./xixing-mizong/README.md) |
-| **02** | **《拯救梵高》单人版** | Three.js 3D 四幕入画冒险 · 抖音 `tt48013ebcd6769bc121` | [▶ 立即试玩](https://potato-wu.github.io/games/vangogh-solo/) | [`vangogh-solo/src/`](./vangogh-solo/src/README.md) | [README](./vangogh-solo/README.md) |
-| **03** | **《拯救梵高》双人版** | Three.js 单机左右分屏协作 · 抖音 `ttf8708ecd66072bbb21` | [▶ 立即试玩](https://potato-wu.github.io/games/vangogh-duo/) | [`vangogh-duo/src/`](./vangogh-duo/src/README.md) | [README](./vangogh-duo/README.md) |
-| **04** | **《星跃远征：天仪突围》v11** | Canvas 2D 50 关 10 Boss 硬核动作肉鸽 · 0.16s 精准格挡 | [▶ 立即试玩](https://potato-wu.github.io/games/starhop-expedition/) | [`starhop-expedition/src/`](./starhop-expedition/src/README.md) | [README](./starhop-expedition/README.md) |
+| **01** | **《星跃远征：天仪突围》v11** | **T-Rex 杯 MVP** · Canvas 2D 50 关 10 Boss 肉鸽 · 0.16s 精准格挡 | [▶ 立即试玩](https://potato-wu.github.io/games/starhop-expedition/) | [`starhop-expedition/src/`](./starhop-expedition/src/README.md) | [README](./starhop-expedition/README.md) |
+| **02** | **《拯救梵高》单人版** | **抖音「头号玩家」最佳创意与灵感奖提名** · `tt48013ebcd6769bc121` | [▶ 立即试玩](https://potato-wu.github.io/games/vangogh-solo/) | [`vangogh-solo/src/`](./vangogh-solo/src/README.md) | [README](./vangogh-solo/README.md) |
+| **03** | **《拯救梵高》双人版** | Three.js 单机左右分屏协作 · `ttf8708ecd66072bbb21` | [▶ 立即试玩](https://potato-wu.github.io/games/vangogh-duo/) | [`vangogh-duo/src/`](./vangogh-duo/src/README.md) | [README](./vangogh-duo/README.md) |
+| **04** | **《西行·迷踪》V8.4.0** | Three.js / WebGL2 3D 追逃 · 桌面 **185 FPS** (`gl.getError === 0`) | [▶ 立即试玩](https://potato-wu.github.io/games/xixing-mizong/) | [`xixing-mizong/src/`](./xixing-mizong/src/README.md) | [README](./xixing-mizong/README.md) |
+| **05** | **《智驾突围 · CyberDrive》** | HTML5 Canvas + ES2022 赛博智驾割草 · **285/285 单测全绿** | [▶ 立即试玩](https://potato-wu.github.io/Game_kaifa/) | [Game_kaifa](https://github.com/Potato-WU/Game_kaifa) | — |
 
 ---
 
 ## 实机视觉图鉴
 
-| 01 《西行·迷踪》V8.4.0 | 02 《拯救梵高》单人版 |
+| 01 《星跃远征：天仪突围》v11 (MVP) | 02 《拯救梵高》单人版 (头号玩家提名) |
 | :---: | :---: |
-| [![西行·迷踪](./showcase/xixing-mizong/cover.jpg)](https://potato-wu.github.io/games/xixing-mizong/) | [![拯救梵高单人版](./showcase/vangogh-solo/cover.jpg)](https://potato-wu.github.io/games/vangogh-solo/) |
-| **03 《拯救梵高》双人版** | **04 《星跃远征：天仪突围》v11** |
-| [![拯救梵高双人版](./showcase/vangogh-duo/cover.jpg)](https://potato-wu.github.io/games/vangogh-duo/) | [![星跃远征](./showcase/starhop-expedition/cover.jpg)](https://potato-wu.github.io/games/starhop-expedition/) |
+| [![星跃远征](./showcase/starhop-expedition/cover.jpg)](https://potato-wu.github.io/games/starhop-expedition/) | [![拯救梵高单人版](./showcase/vangogh-solo/cover.jpg)](https://potato-wu.github.io/games/vangogh-solo/) |
+| **03 《拯救梵高》双人版** | **04 《西行·迷踪》V8.4.0 (185 FPS)** |
+| [![拯救梵高双人版](./showcase/vangogh-duo/cover.jpg)](https://potato-wu.github.io/games/vangogh-duo/) | [![西行·迷踪](./showcase/xixing-mizong/cover.jpg)](https://potato-wu.github.io/games/xixing-mizong/) |
 
 ### 抖音互动空间官方线上码（《拯救梵高》双版）
 
