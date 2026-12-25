@@ -1,0 +1,75 @@
+/* V8.4.0 Verdict layout + WCAG-safe Kinetic Combat Edge Overlay (zero center occlusion). */
+#combatFx840{
+  position:fixed;inset:0;pointer-events:none;z-index:2;
+  --speed:0;--rim:0;
+  overflow:hidden;
+}
+#combatFx840::before{
+  content:"";position:absolute;inset:-6%;
+  opacity:calc(var(--speed) * 0.44);
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%,
+      transparent 0deg 5.2deg,
+      rgba(12,18,22,.42) 5.5deg 6.1deg,
+      transparent 6.4deg 13.5deg,
+      rgba(255,198,96,.18) 13.8deg 14.3deg,
+      transparent 14.6deg 20deg);
+  -webkit-mask-image:radial-gradient(ellipse 68% 64% at 50% 50%,transparent 52%,black 94%);
+  mask-image:radial-gradient(ellipse 68% 64% at 50% 50%,transparent 52%,black 94%);
+  will-change:opacity;
+}
+#combatFx840[data-hero=bone]::before{
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%,
+      transparent 0deg 5.2deg,
+      rgba(10,12,28,.46) 5.5deg 6.1deg,
+      transparent 6.4deg 13.5deg,
+      rgba(96,238,236,.19) 13.8deg 14.3deg,
+      transparent 14.6deg 20deg);
+}
+#combatFx840::after{
+  content:"";position:absolute;inset:0;
+  opacity:calc(var(--rim) * 0.62);
+  background:radial-gradient(ellipse 84% 78% at 50% 50%,transparent 58%,rgba(255,172,48,.42) 88%,rgba(18,12,8,.56) 100%);
+  will-change:opacity;
+}
+#combatFx840[data-tone=jade]::after{
+  background:radial-gradient(ellipse 84% 78% at 50% 50%,transparent 58%,rgba(78,232,226,.38) 86%,rgba(34,14,58,.52) 100%);
+}
+@media(prefers-reduced-motion:reduce){#combatFx840{display:none}}
+
+#dialog[data-verdict]{
+  --edge:#eed197;--deep:#222017;--white:#fff2d4;
+  place-items:center end;backdrop-filter:none;
+  background:linear-gradient(90deg,transparent 42%,#0610132b 55%,#060e10bb);
+  padding:3vh max(4vw,env(safe-area-inset-right)) 3vh 0;
+}
+#dialog[data-verdict=lose]{--edge:#a4bbce;--deep:#111e28;--white:#e3edf3}
+#dialog[data-verdict=draw]{--edge:#cfceba;--deep:#1a2424;--white:#f4f1e7}
+#dialog[data-verdict] article{
+  position:relative;max-height:90vh;width:min(40vw,550px);padding:clamp(12px,3.2vh,48px) 2vw;
+  background:linear-gradient(100deg,#05101333,#061316ae);outline:0;border:none;border-block:1px solid color-mix(in srgb,var(--edge) 53%,transparent);
+  text-align:left;box-shadow:none;animation:ridgeRise .76s ease-out both;
+}
+#dialog[data-verdict] h2{color:var(--white);font-size:clamp(24px,min(4.4vw,7.4vh),74px);line-height:1.22;margin:5px 0 .43em;text-shadow:0 2px 16px #0006}
+#dialog[data-verdict] #explain,#dialog[data-verdict] p{color:var(--white);line-height:1.52;font-size:clamp(13px,1.23vw,17px)}
+#dialog[data-verdict] .turn{opacity:.79}
+#dialog[data-verdict] .decision{color:var(--edge);margin-top:12px}
+#dialog[data-verdict] footer{justify-content:flex-start;gap:8px}
+#dialog[data-verdict] footer button{border-color:var(--edge);color:var(--white);background:var(--deep);font-size:clamp(13px,1.4vw,18px);padding:.55em 1em}
+#dialog[data-verdict] footer button:first-child{color:var(--deep);background:var(--edge)}
+#dialog[data-verdict] footer button:hover{filter:brightness(1.15)}
+#play:has(~ #dialog[data-verdict]) :is(#waypoint,#labels,#count,#hud){visibility:hidden}
+@keyframes ridgeRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-aspect-ratio: 108/100){
+ #dialog[data-verdict]{place-items:end center;padding:0 4vw max(2vh,env(safe-area-inset-bottom));background:linear-gradient(transparent 45%,#050c10e8 79%)}
+ #dialog[data-verdict] article{width:100%;max-height:43vh;text-align:center;padding:1.2vh 3vw}
+ #dialog[data-verdict] h2{font-size:clamp(25px,7.2vw,41px)}
+ #dialog[data-verdict] p{text-align:center}
+ #dialog[data-verdict] footer{justify-content:center;margin-top:1vh}
+}
+@media(max-height:470px) and (min-aspect-ratio:108/100){
+ #dialog[data-verdict] article{width:43vw;padding:2vh 1vw}
+ #dialog[data-verdict] footer{margin-top:6px}
+}
+@media(prefers-reduced-motion:reduce){#dialog[data-verdict] article{animation:none}}

@@ -1,0 +1,24 @@
+#cloudGate{position:fixed;inset:0;z-index:2147483000;overflow:hidden;display:grid;place-items:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .42s ease,visibility 0s .42s;background:#030706;color:#efd8ae;contain:strict}
+#cloudGate.passage{visibility:visible;pointer-events:auto;opacity:1;transition:opacity .18s ease}
+#cloudGate canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#cloudGate .gateTitle{position:relative;text-align:center;transform:translateY(-9%);text-shadow:0 5px 19px #060300b0}
+#cloudGate strong{display:block;font:500 clamp(38px,min(6.4vw,9.8vh),106px)/1.6 STKaiti,KaiTi,"Noto Serif CJK SC",SimSun,serif;letter-spacing:.36em;padding-left:.36em;color:#f5e4c1}
+#cloudGate .gateEmblem{display:flex;align-items:center;justify-content:center;color:#c9a770}
+#cloudGate .gateEmblem span{height:1px;width:min(8vw,80px);background:linear-gradient(90deg,transparent,#b4a279b8)}
+#cloudGate .gateEmblem span:last-child{transform:scaleX(-1)}
+#cloudGate svg{height:clamp(28px,5.1vh,58px);width:auto;filter:drop-shadow(0 0 8px #d8b17454)}
+#cloudGate .gateStatus{position:absolute;bottom:calc(6vh + env(safe-area-inset-bottom));right:6vw;font:14px STKaiti,KaiTi,SimSun,serif;letter-spacing:.21em;color:#d8bd8f}
+#cloudGate i{display:inline-block;width:3px;height:3px;margin-left:5px;background:currentColor;border-radius:50%}
+@media(prefers-reduced-motion:no-preference){
+#cloudGate.passage canvas{animation:gateDrift 12s ease-out forwards}
+#cloudGate.passage i{animation:gateWave 1.17s ease-in-out infinite}
+#cloudGate.passage i:nth-child(2){animation-delay:.17s}#cloudGate.passage i:nth-child(3){animation-delay:.34s}
+@keyframes gateWave{0%,100%{opacity:.21}42%{opacity:1}}
+@keyframes gateDrift{to{transform:scale(1.063)}}
+}
+@media(prefers-reduced-motion:reduce){#cloudGate,#cloudGate.passage{transition:none}}
+#home.enteringSound[data-entry=monkey] #mistBehind{filter:drop-shadow(0 4px 7px #83450957)}
+#home.enteringSound[data-entry=bone] #mistBehind{filter:drop-shadow(0 8px 12px #0e303479)}
+#home.enteringSound:before{pointer-events:none}
+#home.enteringSound #aura{opacity:.25}
+#home.enteringSound[data-entry=bone] #aura{opacity:.12}

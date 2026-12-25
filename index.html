@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="description" content="吴杰涛（Potato-WU）四大核心 Web 游戏作品集：《西行·迷踪》V8.4.0、《拯救梵高》单人版与双人版、《星跃远征：天仪突围》v11，零下载浏览器直玩。" />
+  <title>PLAYABLE GALLERY · 吴杰涛四大核心 Web 游戏作品集</title>
+  <style>
+    :root {
+      --bg: #090e19;
+      --bg-elev: #101829;
+      --bg-card: #121c30;
+      --bg-card-warm: #1a1714;
+      --line: rgba(148, 179, 224, 0.16);
+      --line-strong: rgba(148, 179, 224, 0.32);
+      --line-warm: rgba(242, 191, 102, 0.32);
+      --ink: #f1f5fb;
+      --ink-2: #b8c6dc;
+      --muted: #7f92b0;
+      --cobalt: #4b8bff;
+      --cobalt-soft: rgba(75, 139, 255, 0.14);
+      --amber: #f5b94c;
+      --amber-soft: rgba(245, 185, 76, 0.14);
+      --teal: #34d399;
+      --teal-soft: rgba(52, 211, 153, 0.14);
+      --crimson: #f87171;
+      --sans: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(900px 460px at 14% -4%, rgba(56, 114, 232, 0.22), transparent 62%),
+        radial-gradient(760px 420px at 88% 8%, rgba(245, 185, 76, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .container {
+      width: min(1200px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 14, 25, 0.82);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #2a62c7, #0e3270);
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 13px;
+      color: #fff;
+    }
+    .brand small {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.14em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-pill {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: 0.18s ease;
+    }
+    .nav-pill:hover {
+      color: #fff;
+      border-color: var(--line-strong);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .nav-pill.gh {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: var(--cobalt-soft);
+      border-color: rgba(75, 139, 255, 0.35);
+      color: #cfe0ff;
+    }
+    .nav-pill.gh:hover { background: rgba(75, 139, 255, 0.28); }
+
+    /* Hero */
+    .hero {
+      padding: 46px 0 30px;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #9dc2ff;
+      background: var(--cobalt-soft);
+      border: 1px solid rgba(75, 139, 255, 0.32);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4.2vw, 44px);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #9ec5ff 0%, #f5c976 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      max-width: 780px;
+      font-size: 15px;
+      color: var(--ink-2);
+      margin-bottom: 24px;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .kpi {
+      background: rgba(18, 28, 48, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 15px;
+    }
+    .kpi strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .kpi span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Quick Filter Bar */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 0 22px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 26px;
+    }
+    .filter-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .f-btn {
+      cursor: pointer;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-2);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 14px;
+      transition: 0.18s ease;
+    }
+    .f-btn:hover { border-color: var(--line-strong); color: #fff; }
+    .f-btn.active {
+      background: #2a62c7;
+      border-color: #5b93ff;
+      color: #fff;
+    }
+    .filter-hint {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Game Cards */
+    .works {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+    .work-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.32);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .work-card:hover { border-color: var(--line-strong); }
+    .work-card.warm {
+      background: linear-gradient(155deg, #1b1713 0%, #141723 100%);
+      border-color: var(--line-warm);
+    }
+    .work-card.hidden { display: none; }
+
+    /* Visual Panel */
+    .visual {
+      background: #070b14;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      justify-content: space-between;
+      border-right: 1px solid var(--line);
+    }
+    .work-card.warm .visual { border-right-color: var(--line-warm); }
+    .stage-wrap {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: 11px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #050811;
+      cursor: zoom-in;
+    }
+    .stage-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .stage-wrap:hover img { transform: scale(1.025); }
+    .stage-cap {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background: rgba(7, 11, 20, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+      gap: 8px;
+    }
+    .thumb {
+      cursor: pointer;
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: #0a101d;
+      padding: 0;
+      opacity: 0.72;
+      transition: 0.18s ease;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .thumb:hover { opacity: 0.96; }
+    .thumb.active {
+      opacity: 1;
+      border-color: var(--cobalt);
+      box-shadow: 0 0 0 2px rgba(75, 139, 255, 0.28);
+    }
+    .work-card.warm .thumb.active {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 2px rgba(245, 185, 76, 0.28);
+    }
+
+    /* Info Panel */
+    .info {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .info-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .work-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: #82b1ff;
+    }
+    .work-card.warm .work-num { color: var(--amber); }
+    .work-title {
+      font-size: 23px;
+      font-weight: 900;
+      line-height: 1.24;
+      margin-top: 3px;
+    }
+    .work-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .status-badge {
+      flex-shrink: 0;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--cobalt-soft);
+      color: #b7d3ff;
+      border: 1px solid rgba(75, 139, 255, 0.34);
+    }
+    .status-badge.warm {
+      background: var(--amber-soft);
+      color: #fcd88c;
+      border-color: rgba(245, 185, 76, 0.4);
+    }
+    .status-badge.teal {
+      background: var(--teal-soft);
+      color: #8df2cb;
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line);
+      color: #dbe6f7;
+    }
+    .work-card.warm .tag.hi {
+      background: var(--amber-soft);
+      border-color: rgba(245, 185, 76, 0.35);
+      color: #fde3a8;
+    }
+    .tag.hi {
+      background: var(--cobalt-soft);
+      border-color: rgba(75, 139, 255, 0.34);
+      color: #c5dcff;
+    }
+
+    .desc {
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+    .desc b { color: #fff; }
+
+    .bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .bullets li {
+      position: relative;
+      padding-left: 15px;
+      font-size: 13.3px;
+      color: var(--ink-2);
+    }
+    .bullets li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--cobalt);
+      font-weight: 900;
+    }
+    .work-card.warm .bullets li::before { color: var(--amber); }
+    .bullets b { color: #f3f7fd; }
+    .bullets code {
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #d6e6ff;
+    }
+
+    /* Mini 4-Act or 5-Biome Strip */
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .mini-grid.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .mini-cell {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 6px;
+      text-align: center;
+    }
+    .work-card.warm .mini-cell { border-color: rgba(245, 185, 76, 0.24); }
+    .mini-cell small {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--amber);
+    }
+    .work-card:not(.warm) .mini-cell small { color: #82b1ff; }
+    .mini-cell strong {
+      display: block;
+      font-size: 11.5px;
+      color: #f3f7fd;
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    /* Actions */
+    .actions {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .work-card.warm .actions { border-top-color: rgba(245, 185, 76, 0.22); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: 9px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.18s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #2d6ce0, #1f4fb0);
+      color: #fff;
+      border-color: rgba(147, 197, 253, 0.35);
+    }
+    .btn-primary:hover { filter: brightness(1.12); transform: translateY(-1px); }
+    .btn-amber {
+      background: linear-gradient(135deg, #d88a1e, #a55d07);
+      color: #fff;
+      border-color: rgba(253, 224, 150, 0.4);
+    }
+    .btn-amber:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      color: #dce7f9;
+      border-color: var(--line-strong);
+      font-weight: 700;
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.11); }
+
+    /* Local Quickstart & Footer */
+    .quickstart {
+      margin-top: 42px;
+      background: rgba(16, 24, 41, 0.85);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .quickstart h2 { font-size: 18px; font-weight: 900; margin-bottom: 6px; }
+    .quickstart p { font-size: 13.5px; color: var(--ink-2); }
+    .code-box {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.7;
+      background: #060a12;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 13px 16px;
+      color: #c9ddff;
+      overflow-x: auto;
+    }
+
+    footer {
+      margin: 34px 0 44px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    footer a { color: #b9d2fa; text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Modal (Lightbox & QR) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(4, 7, 15, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      place-items: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-box {
+      position: relative;
+      max-width: min(920px, 100%);
+      background: #101829;
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.6);
+    }
+    .modal-box.qr { max-width: 340px; padding: 22px; }
+    .modal-box img {
+      border-radius: 10px;
+      max-height: 76vh;
+      margin: 0 auto;
+    }
+    .modal-box.qr img {
+      width: 220px;
+      height: 220px;
+      background: #fff;
+      padding: 10px;
+      image-rendering: pixelated;
+    }
+    .modal-caption {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #eef4ff;
+    }
+    .modal-sub {
+      margin-top: 4px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      background: rgba(15, 23, 42, 0.9);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .work-card { grid-template-columns: 1fr; }
+      .visual { border-right: none; border-bottom: 1px solid var(--line); }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .quickstart { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .mini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mini-grid.five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .info { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">G4</span>
+        <span>
+          PLAYABLE GALLERY
+          <small>WU JIETAO · POTATO-WU</small>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a class="nav-pill" href="#xixing">01 西行·迷踪</a>
+        <a class="nav-pill" href="#vangogh-solo">02 拯救梵高·单人</a>
+        <a class="nav-pill" href="#vangogh-duo">03 拯救梵高·双人</a>
+        <a class="nav-pill" href="#starhop">04 星跃远征</a>
+        <a class="nav-pill gh" href="https://github.com/Potato-WU/games" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="kicker">FEATURED PLAYABLE WORKS · ZERO-INSTALL WEB GAMES</div>
+      <h1>四大核心落地游戏 · <span>实机渲染与一键直玩</span></h1>
+      <p class="hero-sub">
+        收录《西行·迷踪》V8.4.0 WebGL2 3D 非对称追逃、《拯救梵高》单人四幕入画与双人同屏协作（抖音双版正式上线），以及《星跃远征：天仪突围》v11 50 关动作肉鸽。全系零安装、浏览器打开即玩。
+      </p>
+      <div class="kpi-strip">
+        <div class="kpi"><strong>4 款成品</strong><span>全部开源归档并支持在线直玩</span></div>
+        <div class="kpi"><strong>185 FPS</strong><span>WebGL2 3D 零报错实机性能</span></div>
+        <div class="kpi"><strong>抖音双版上线</strong><span>拯救梵高单/双人扫码真机直玩</span></div>
+        <div class="kpi"><strong>50 关 · 10 Boss</strong><span>五大地貌双阶段首领与自动回归</span></div>
+      </div>
+    </section>
+
+    <div class="filter-bar">
+      <div class="filter-group" role="tablist" aria-label="按类别筛选游戏">
+        <button class="f-btn active" data-filter="all" type="button">全部作品 (4)</button>
+        <button class="f-btn" data-filter="3d" type="button">Three.js 3D (3)</button>
+        <button class="f-btn" data-filter="coop" type="button">双人 / 联机 (2)</button>
+        <button class="f-btn" data-filter="action" type="button">动作 / 追逃 (2)</button>
+      </div>
+      <div class="filter-hint">点击任意预览图可放大 · 支持桌面键鼠与手机横屏触控</div>
+    </div>
+
+    <section class="works" aria-label="四款游戏展示列表">
+      <!-- 01 西行·迷踪 -->
+      <article id="xixing" class="work-card" data-tags="3d action">
+        <div class="visual">
+          <div class="stage-wrap" data-lightbox>
+            <img src="./showcase/xixing-mizong/cover.jpg" alt="西行·迷踪 V8.4.0 主视觉" />
+            <span class="stage-cap">《西行·迷踪》V8.4.0 · 东方水墨 3D 追逃</span>
+          </div>
+          <div class="thumbs">
+            <button class="thumb active" type="button" data-src="./showcase/xixing-mizong/cover.jpg" data-cap="《西行·迷踪》V8.4.0 · 东方水墨 3D 追逃" aria-label="主视觉">
+              <img src="./showcase/xixing-mizong/cover.jpg" alt="主视觉缩略图" />
+            </button>
+            <button class="thumb" type="button" data-src="./showcase/xixing-mizong/staff.jpg" data-cap="骨骼实追 4× 圆弧细分 · 水墨飞白三段棍法" aria-label="三段棍法">
+              <img src="./showcase/xixing-mizong/staff.jpg" alt="三段棍法缩略图" />
+            </button>
+            <button class="thumb" type="button" data-src="./showcase/xixing-mizong/swap.jpg" data-cap="75ms 打击顿帧 · 金铃夺响攻守反转高潮" aria-label="夺铃反转">
+              <img src="./showcase/xixing-mizong/swap.jpg" alt="夺铃反转缩略图" />
+            </button>
+            <button class="thumb" type="button" data-src="./showcase/xixing-mizong/bell.jpg" data-cap="古铜浮雕金钟罩 & 八大独立 3D 玄法拓扑" aria-label="金钟罩">
+              <img src="./showcase/xixing-mizong/bell.jpg" alt="金钟罩缩略图" />
+            </button>
+          </div>
+        </div>
+        <div class="info">
+          <div class="info-top">
+            <div>
+              <div class="work-num">GAME 01 · THREE.JS / WEBGL2 3D 非对称追逃引擎</div>
+              <h2 class="work-title">《西行·迷踪》V8.4.0</h2>
+              <div class="work-sub">纯离线单页构建 · 桌面 185 FPS / 模拟触屏 161.9 FPS</div>
+            </div>
+            <span class="status-badge">gl.getError === 0</span>
+          </div>
+
+          <div class="tags">
+            <span class="tag hi">悟空 108,810 面 / 29 骨骼</span>
+            <span class="tag">桃溪白骨岭 26.6 万顶点</span>
+            <span class="tag">8 大 3D 玄法拓扑</span>
+            <span class="tag">33 条 32kHz 物理音效</span>
+            <span class="tag hi">开源 33 项 Skills</span>
+          </div>
+
+          <p class="desc">
+            取材自《三打白骨精》的<b>东方水墨国风 3D 非对称追逃游戏</b>：60 秒「金铃夺响」瞬间攻守互换，全作零外部联网依赖，浏览器秒开直玩，完整适配桌面键鼠与手机横屏触控。
+          </p>
+
+          <ul class="bullets">
+            <li><b>图形渲染与骨骼动画</b>：9 角色高精雕刻（8 通道动态表情与唇形联动），自研<b>骨骼实追 4× 圆弧细分单 Pass 水墨挥砍轨迹</b>、深度写入 Fresnel 灵影残影与 75 ms 顿帧震屏。</li>
+            <li><b>八大玄法与 32kHz 混音</b>：三阶祥云筋斗云、火眼扫波、书法「定」字印、古铜浮雕金钟罩、立体白骨追魂索与体积迷魂雾；33 条多层物理合成音效经软限幅混音。</li>
+            <li><b>无头自动化回归</b>：通过双铃规则、地形翻越与 48 局 AI 对抗回归，零着色器与控制台报错；同步归档模块化源码 <code>src/</code> 与 33 项建模 Skills 矩阵。</li>
+          </ul>
+
+          <div class="actions">
+            <a class="btn btn-primary" href="./xixing-mizong/">▶ 立即在线直玩</a>
+            <a class="btn btn-ghost" href="https://github.com/Potato-WU/games/tree/main/xixing-mizong" target="_blank" rel="noopener">目录文档 &amp; 源码</a>
+            <a class="btn btn-ghost" href="https://github.com/Potato-WU/xixing-mizong-v830" target="_blank" rel="noopener">原独立仓库 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 拯救梵高 单人版 -->
+      <article id="vangogh-solo" class="work-card warm" data-tags="3d">
+        <div class="visual">
+          <div class="stage-wrap" data-lightbox>
+            <img src="./showcase/vangogh-solo/cover.jpg" alt="拯救梵高单人版 3D 画廊实机画面" />
+            <span class="stage-cap">《拯救梵高》单人版 · 3D 画廊序幕与四幕入画</span>
+          </div>
+          <div class="thumbs">
+            <button class="thumb active" type="button" data-src="./showcase/vangogh-solo/cover.jpg" data-cap="《拯救梵高》单人版 · 3D 画廊序幕与四幕入画" aria-label="画廊">
+              <img src="./showcase/vangogh-solo/cover.jpg" alt="画廊缩略图" />
+            </button>
+            <button class="thumb" type="button" data-src="./showcase/vangogh-solo/wheat.jpg" data-cap="ACT 01 《麦田与丝柏》· 乘风拾色与蓝铅笔画风" aria-label="麦田">
+              <img src="./showcase/vangogh-solo/wheat.jpg" alt="麦田缩略图" />
+            </button>
+            <button class="thumb" type="button" data-src="./showcase/vangogh-solo/river.jpg" data-cap="ACT 02 《罗讷河上的星夜》· 跃浪寻信与亲手折纸船" aria-label="罗讷河">
+              <img src="./showcase/vangogh-solo/river.jpg" alt="罗讷河缩略图" />
+            </button>
+            <button class="thumb" type="button" data-src="./showcase/vangogh-solo/bedroom.jpg" data-cap="ACT 03 《阿尔勒的卧室》· 沿纸桥弹跳与藤椅放草帽" aria-label="卧室">
+              <img src="./showcase/vangogh-solo/bedroom.jpg" alt="卧室缩略图" />
+            </button>
+            <button class="thumb" type="button" data-src="./showcase/vangogh-solo/starry.jpg" data-cap="ACT 04 《星月夜》· 穿越星涡与翻到画背" aria-label="星月夜">
+              <img src="./showcase/vangogh-solo/starry.jpg" alt="星月夜缩略图" />
+            </button>
+          </div>
+        </div>
+        <div class="info">
+          <div class="info-top">
+            <div>
+              <div class="work-num">GAME 02 · AI × 文旅名画入画 · 抖音互动空间正式上线</div>
+              <h2 class="work-title">《拯救梵高》单人版</h2>
+              <div class="work-sub">Three.js 3D 离线单页轻交互 · 提审包 7.33 MB · 0 外部网络请求</div>
+            </div>
+            <span class="status-badge warm">抖音已上线</span>
+          </div>
+
+          <div class="tags">
+            <span class="tag hi">Three.js 四幕入画</span>
+            <span class="tag hi">12 星隐藏终章《明天》</span>
+            <span class="tag">重力感应 + 触控滑翔</span>
+            <span class="tag">ID: tt48013ebcd6769bc121</span>
+          </div>
+
+          <p class="desc">
+            画廊里十岁孩子捡到文森特写给提奥的未寄之信，横握手机<b>走入四幅传世名画的 3D 流动世界</b>，乘风拾线索、拼回画片并亲手触控修画，替他找回那一夜的回音。
+          </p>
+
+          <div class="mini-grid">
+            <div class="mini-cell"><small>ACT 01</small><strong>麦田与丝柏<br/>蓝铅笔画风</strong></div>
+            <div class="mini-cell"><small>ACT 02</small><strong>罗讷河星夜<br/>亲手折纸船</strong></div>
+            <div class="mini-cell"><small>ACT 03</small><strong>阿尔勒卧室<br/>藤椅放草帽</strong></div>
+            <div class="mini-cell"><small>ACT 04</small><strong>星月夜<br/>星涡翻画背</strong></div>
+          </div>
+
+          <ul class="bullets">
+            <li><b>完整四幕互动闭环</b>：每幕融合 3D 乘风跑酷滑翔、画片拼合与专属触控修画动作，集齐四条故事线索解锁主线终章。</li>
+            <li><b>零依赖离线工程</b>：脚本、字体与音频全部内嵌，仅加载 6 张本地 WebP 画作纹理，启动与入画过程零外网请求。</li>
+          </ul>
+
+          <div class="actions">
+            <a class="btn btn-amber" href="./vangogh-solo/">▶ 浏览器直玩单人版</a>
+            <button class="btn btn-ghost" type="button" data-qr="./showcase/vangogh-solo/qr-douyin.png" data-qr-title="《拯救梵高》单人版 · 抖音官方线上码" data-qr-sub="作品 ID：tt48013ebcd6769bc121 · 抖音 App 扫码真机直玩">抖音扫码真机玩</button>
+            <a class="btn btn-ghost" href="https://github.com/Potato-WU/games/tree/main/vangogh-solo" target="_blank" rel="noopener">查看文档</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 拯救梵高 双人版 -->
+      <article id="vangogh-duo" class="work-card warm" data-tags="3d coop">
+        <div class="visual">
+          <div class="stage-wrap" data-lightbox>
+            <img src="./showcase/vangogh-duo/cover.jpg" alt="拯救梵高双人版 同屏送风实机画面" />
+            <span class="stage-cap">《拯救梵高》双人版 · 左右同屏分屏并肩跑麦田</span>
+          </div>
+          <div class="thumbs">
+            <button class="thumb active" type="button" data-src="./showcase/vangogh-duo/cover.jpg" data-cap="《拯救梵高》双人版 · 左右同屏分屏并肩跑麦田" aria-label="同屏送风">
+              <img src="./showcase/vangogh-duo/cover.jpg" alt="同屏送风缩略图" />
+            </button>
+            <button class="thumb" type="button" data-src="./showcase/vangogh-duo/wave.jpg" data-cap="展厅相遇 · 挥手互动与互换围巾" aria-label="展厅挥手">
+              <img src="./showcase/vangogh-duo/wave.jpg" alt="展厅挥手缩略图" />
+            </button>
+            <button class="thumb" type="button" data-src="./showcase/vangogh-duo/photo.jpg" data-cap="终点定格 · 孩子与小邮差专属合影" aria-label="终点合影">
+              <img src="./showcase/vangogh-duo/photo.jpg" alt="终点合影缩略图" />
+            </button>
+            <button class="thumb" type="button" data-src="./showcase/vangogh-duo/result.jpg" data-cap="双人结算 · 并肩时长、各自得分与送风次数统计" aria-label="双人结算">
+              <img src="./showcase/vangogh-duo/result.jpg" alt="双人结算缩略图" />
+            </button>
+          </div>
+        </div>
+        <div class="info">
+          <div class="info-top">
+            <div>
+              <div class="work-num">GAME 03 · 同屏双人协作 3D 轻交互 · 抖音互动空间正式上线</div>
+              <h2 class="work-title">《拯救梵高》双人版</h2>
+              <div class="work-sub">Three.js 左右分屏同机共跑 · 提审包 6.75 MB · 无需联网建房</div>
+            </div>
+            <span class="status-badge warm">抖音已上线</span>
+          </div>
+
+          <div class="tags">
+            <span class="tag hi">单机左右分屏同玩</span>
+            <span class="tag hi">互按「送风」加速</span>
+            <span class="tag">终点合影留念</span>
+            <span class="tag">支持电脑同行</span>
+            <span class="tag">ID: ttf8708ecd66072bbb21</span>
+          </div>
+
+          <p class="desc">
+            孩子与画框里走出的小邮差在展厅相遇、挥手换围巾，<b>两人共用一部横屏设备</b>并肩跑入《麦田与丝柏》：互送一阵顺风帮落后伙伴追上，在终点留下合影与并肩记录。
+          </p>
+
+          <ul class="bullets">
+            <li><b>零门槛同屏多点触控</b>：左半屏操控孩子、右半屏操控小邮差，各自独立转向、跳跃与滑翔，无需配对房间或网络同步延迟。</li>
+            <li><b>单双模式无缝切换</b>：画廊左上角可随时切换「同屏双人」或「电脑同行」独自体验；其余三幅名画提供看画与读信路线。</li>
+            <li><b>情感化终点结算</b>：记录先后顺序、各自得分、并肩时长与互相送风次数，支持保存定格合影与一键再跑。</li>
+          </ul>
+
+          <div class="actions">
+            <a class="btn btn-amber" href="./vangogh-duo/">▶ 浏览器直玩双人版</a>
+            <button class="btn btn-ghost" type="button" data-qr="./showcase/vangogh-duo/qr-douyin.png" data-qr-title="《拯救梵高》双人版 · 抖音官方线上码" data-qr-sub="作品 ID：ttf8708ecd66072bbb21 · 抖音 App 扫码真机直玩">抖音扫码真机玩</button>
+            <a class="btn btn-ghost" href="https://github.com/Potato-WU/games/tree/main/vangogh-duo" target="_blank" rel="noopener">查看文档</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 星跃远征：天仪突围 -->
+      <article id="starhop" class="work-card" data-tags="action coop">
+        <div class="visual">
+          <div class="stage-wrap" data-lightbox>
+            <img src="./showcase/starhop-expedition/cover.jpg" alt="星跃远征：天仪突围 v11 主封面" />
+            <span class="stage-cap">《星跃远征：天仪突围》v11 · 50 关连续远征</span>
+          </div>
+          <div class="thumbs">
+            <button class="thumb active" type="button" data-src="./showcase/starhop-expedition/cover.jpg" data-cap="《星跃远征：天仪突围》v11 · 五大地貌与十座王庭" aria-label="主封面">
+              <img src="./showcase/starhop-expedition/cover.jpg" alt="主封面缩略图" />
+            </button>
+            <button class="thumb" type="button" data-src="./showcase/starhop-expedition/parry.jpg" data-cap="0.16s 精准格挡、三武器连携与 144 帧战斗特效" aria-label="精准格挡">
+              <img src="./showcase/starhop-expedition/parry.jpg" alt="精准格挡缩略图" />
+            </button>
+            <button class="thumb" type="button" data-src="./showcase/starhop-expedition/boss.jpg" data-cap="第 50 关终局王庭首领 · 终蚀君王双阶段决战" aria-label="终局首领">
+              <img src="./showcase/starhop-expedition/boss.jpg" alt="终局首领缩略图" />
+            </button>
+          </div>
+        </div>
+        <div class="info">
+          <div class="info-top">
+            <div>
+              <div class="work-num">GAME 04 · 深度动作系统 × 横版像素肉鸽</div>
+              <h2 class="work-title">《星跃远征：天仪突围》v11</h2>
+              <div class="work-sub">五大地貌 · 十座王庭 · 50 关连续远征（含每关自动存档与章节直达）</div>
+            </div>
+            <span class="status-badge teal">50 关 · 10 Boss</span>
+          </div>
+
+          <div class="tags">
+            <span class="tag hi">10 大关 × 5 小关 = 50 关</span>
+            <span class="tag hi">10 位双阶段独立首领</span>
+            <span class="tag">240 帧姿态 + 144 帧特效</span>
+            <span class="tag">0.16s 精准格挡</span>
+            <span class="tag">自定义多指触控</span>
+          </div>
+
+          <p class="desc">
+            硬核哥特像素横版动作肉鸽：横跨沉钟修院、赤炉铸城、霜晶王庭、瘟绿根窟与星蚀圣域<b>五大地貌</b>，直面<b>十位双阶段王庭首领</b>，兼顾精密动作取消手感与局内铭刻构筑。
+          </p>
+
+          <div class="mini-grid five">
+            <div class="mini-cell"><small>1–10 关</small><strong>沉钟修院</strong></div>
+            <div class="mini-cell"><small>11–20 关</small><strong>赤炉铸城</strong></div>
+            <div class="mini-cell"><small>21–30 关</small><strong>霜晶王庭</strong></div>
+            <div class="mini-cell"><small>31–40 关</small><strong>瘟绿根窟</strong></div>
+            <div class="mini-cell"><small>41–50 关</small><strong>星蚀圣域</strong></div>
+          </div>
+
+          <ul class="bullets">
+            <li><b>三武器与动作取消管线</b>：星陨短刃（三段破架势）、余烬法杖（灼印引爆）、星环飞轮（去回程召回），配合 0.16 s 弹反与预输入缓存。</li>
+            <li><b>资产非空去重校验与端到端回归</b>：240 帧首领/主题敌人姿态 + 164 帧主角 + 144 帧特效全经脚本校验，通过 Playwright 三武器多种子通关测试。</li>
+          </ul>
+
+          <div class="actions">
+            <a class="btn btn-primary" href="./starhop-expedition/">▶ 立即体验 50 关远征</a>
+            <a class="btn btn-ghost" href="https://le3334515-tech.github.io/starhop-expedition/classic/?v=5.2.22" target="_blank" rel="noopener">经典玄阙多人版 ↗</a>
+            <a class="btn btn-ghost" href="https://github.com/Potato-WU/games/tree/main/starhop-expedition" target="_blank" rel="noopener">源码与测试</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="quickstart" aria-label="本地一键运行">
+      <div>
+        <h2>本地克隆一键试玩（零构建依赖）</h2>
+        <p>
+          仓库已完成体积瘦身与规范化整理（主分支去除重复单文件与 700+ MB 历史/印刷大包，总仓库仅约 56 MB）。安装 Node.js 后执行两条命令即可在本地同时畅玩全部 4 款作品。
+        </p>
+      </div>
+      <pre class="code-box">git clone https://github.com/Potato-WU/games.git
+cd games
+npm start
+# 打开 http://127.0.0.1:4173/</pre>
+    </section>
+
+    <footer>
+      <span>© 2026 吴杰涛（Wu Jietao · Potato-WU） · 4 款核心 Web 游戏作品集</span>
+      <span>
+        <a href="https://github.com/Potato-WU/games" target="_blank" rel="noopener">GitHub 仓库</a> ·
+        <a href="https://github.com/Potato-WU/games/blob/main/docs/CREDITS.md" target="_blank" rel="noopener">素材与许可鸣谢</a> ·
+        <a href="https://potato-wu.github.io/wakeathon-2027/" target="_blank" rel="noopener">个人在线主页</a>
+      </span>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-box" id="modalBox">
+      <button class="modal-close" id="modalClose" type="button" aria-label="关闭弹窗">×</button>
+      <img id="modalImg" alt="" />
+      <div class="modal-caption" id="modalCap"></div>
+      <div class="modal-sub" id="modalSub"></div>
+    </div>
+  </div>
+
+  <script>
+    // Thumbnail gallery switcher per game card
+    document.querySelectorAll('.work-card').forEach((card) => {
+      const stageImg = card.querySelector('.stage-wrap img');
+      const stageCap = card.querySelector('.stage-cap');
+      const thumbs = card.querySelectorAll('.thumb');
+      thumbs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          thumbs.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          stageImg.src = btn.dataset.src;
+          stageImg.alt = btn.dataset.cap;
+          stageCap.textContent = btn.dataset.cap;
+        });
+      });
+    });
+
+    // Category filter
+    const filterBtns = document.querySelectorAll('.f-btn');
+    const cards = document.querySelectorAll('.work-card');
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tag = btn.dataset.filter;
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        cards.forEach((c) => {
+          const tags = (c.dataset.tags || '').split(' ');
+          c.classList.toggle('hidden', tag !== 'all' && !tags.includes(tag));
+        });
+      });
+    });
+
+    // Lightbox & QR modal
+    const modal = document.getElementById('modal');
+    const modalBox = document.getElementById('modalBox');
+    const modalImg = document.getElementById('modalImg');
+    const modalCap = document.getElementById('modalCap');
+    const modalSub = document.getElementById('modalSub');
+
+    function openModal({ src, title, sub = '', isQr = false }) {
+      modalBox.classList.toggle('qr', isQr);
+      modalImg.src = src;
+      modalImg.alt = title;
+      modalCap.textContent = title;
+      modalSub.textContent = sub;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+    function closeModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('[data-lightbox]').forEach((wrap) => {
+      wrap.addEventListener('click', () => {
+        const img = wrap.querySelector('img');
+        const cap = wrap.querySelector('.stage-cap');
+        openModal({ src: img.src, title: cap ? cap.textContent : img.alt, sub: '点击空白处或按 Esc 关闭' });
+      });
+    });
+
+    document.querySelectorAll('[data-qr]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openModal({
+          src: btn.dataset.qr,
+          title: btn.dataset.qrTitle,
+          sub: btn.dataset.qrSub,
+          isQr: true,
+        });
+      });
+    });
+
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+  </script>
+</body>
+</html>

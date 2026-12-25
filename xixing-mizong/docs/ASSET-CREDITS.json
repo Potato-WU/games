@@ -1,0 +1,10 @@
+{
+  "version": "8.3.0",
+  "license_policy": "CC0-first for newly sourced external references",
+  "sources": [
+    {"name":"Poly Haven","url":"https://polyhaven.com","license":"CC0","use":"environment and material reference / optional future imports"},
+    {"name":"Kenney Assets","url":"https://kenney.nl/assets","license":"CC0","use":"style and interaction reference"},
+    {"name":"OpenGameArt","url":"https://opengameart.org","license":"per-asset review required","use":"audio discovery only, no unreviewed files bundled"}
+  ],
+  "bundled_external_files": []
+}

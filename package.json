@@ -1,0 +1,11 @@
+{
+  "name": "potato-wu-games",
+  "version": "1.0.0",
+  "private": true,
+  "description": "吴杰涛（Potato-WU）四大核心 Web 游戏作品集：西行·迷踪 V8.4.0、拯救梵高单人版、拯救梵高双人版、星跃远征：天仪突围 v11",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "dev": "node scripts/serve.mjs"
+  }
+}

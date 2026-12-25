@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Test & build outputs
+test-results/
+**/test-results/
+playwright-report/
+**/playwright-report/
+dist/
+.cache/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Logs & temporary scripts
+*.log
+npm-debug.log*
+_patch.py
+*.tmp
+*.bak
+
+# Large release / competition archives (publish via GitHub Releases, not main)
+*.mp4
+*.mov
+*.mkv
+*.zip
+*.rar
+*.7z
+*.pdf
+poster/
+output/
+最终提交材料/
+头号玩家提交包/
