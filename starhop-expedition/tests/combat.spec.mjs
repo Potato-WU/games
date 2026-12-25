@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { JA, mA } from '../assets/game-core.js';
+import { JA, mA } from '../src/game-core.js';
 
 function arena(weapon = 'blade') {
   const g = new JA(); g.start({ seed: 12345, modifier: 'standard', weapon });

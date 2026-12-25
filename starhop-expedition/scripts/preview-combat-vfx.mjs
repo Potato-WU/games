@@ -9,7 +9,7 @@ const page=await browser.newPage({viewport:{width:1100,height:800}});
 const errors=[];page.on('pageerror',error=>errors.push(error.stack));
 await page.clock.install({time:new Date('2026-11-17T00:00:00Z')});
 await page.goto('http://127.0.0.1:4173/?v=10');
-await page.evaluate(async()=>Promise.all([(await import('/assets/combat-vfx-art.js')).combatVfxReady,(await import('/assets/ashen-art.js')).ashenSpritesReady,(await import('/assets/hero-art.js')).heroArtReady]));
+await page.evaluate(async()=>Promise.all([(await import('/src/combat-vfx-art.js')).combatVfxReady,(await import('/src/ashen-art.js')).ashenSpritesReady,(await import('/src/hero-art.js')).heroArtReady]));
 await page.clock.pauseAt(new Date('2026-11-17T00:00:10Z'));
 let frame=0;
 const scenes=[

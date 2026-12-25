@@ -1,7 +1,7 @@
 # 星跃远征：天仪突围 · v11（Starhop Expedition）
 
 > **在线直玩（50 关 v11 远征）**：https://potato-wu.github.io/games/starhop-expedition/  
-> **经典版 v5.2.22 玄阙同征（多人联机）**：https://le3334515-tech.github.io/starhop-expedition/classic/?v=5.2.22  
+> **源码分层架构**：[`src/README.md`](./src/README.md) · **经典版 v5.2.22 玄阙多人版**：[在线体验](https://le3334515-tech.github.io/starhop-expedition/classic/?v=5.2.22)  
 > **协作上游仓库**：[le3334515-tech/starhop-expedition](https://github.com/le3334515-tech/starhop-expedition)
 
 ![星跃远征 封面](../showcase/starhop-expedition/cover.jpg)
@@ -25,14 +25,25 @@ v11「十座王庭」涵盖 **5 大地貌 × 10 大关 × 5 小关 = 50 关连�
 | 31 — 40 | **瘟绿根窟** | 腐根回廊 / 孢衣主教 · 虫巢王座 / 棘壳巢后 |
 | 41 — 50 | **星蚀圣域** | 星坠断桥 / 断星审判官 · 终蚀王庭 / 终蚀君王 |
 
-## 核心动作系统与资产管线
+## 源码与资源分离结构
 
-- **三武器深度连携**：
-  - **星陨短刃**：轻-轻-重三段连招、重斩破架势、绕后背击与精准反击/闪身追击强化。
-  - **余烬法杖**：点按叠灼印、三连或半秒蓄力引爆范围伤害，带小幅辅助瞄准。
-  - **星环飞轮**：去回程双段判定，二次按攻可主动召回并回精强化下一击。
-- **严谨的判定与取消窗口**：前摇 / 有效攻击 / 收招分相，轻击收招可闪避取消、支持提前缓存输入；起手 **0.16 s** 正面精准格挡可弹反远程弹幕并打断出招。
-- **原创像素资产与脚本校验**：v8–v11 批量生成 **240 帧首领/主题敌人姿态 + 164 帧余烬行者主角姿态 + 144 帧战斗特效**，全部经 Python 脚本校验透明边界、锚点对齐、非空像素与 SHA256 去重。
+已完成源码与二进制美术资源的彻底分离，并清除原 `assets/` 中 **12 个零引用历史废弃 Vite 构建产物（释放 1.99 MB）**：
+
+```text
+starhop-expedition/
+├── index.html                  # 应用入口（原生 ES Modules，指向 src/game.js 与 src/styles/）
+├── src/                        # 24 个原生 ES Module 核心源码 + 2 个样式表（详见 src/README.md）
+│   ├── game.js / game-core.js  # 主循环、UI 大厅与核心物理仿真
+│   ├── combat-*.js / monster-ai.js / encounter-rules.js / souls-*.js
+│   ├── campaign-*.js / trial-map.js / forest-runtime.js / run-*.js
+│   ├── hero-*.js / ashen-art.js / forest-art.js
+│   └── styles/                 # base.css + souls-ui.css
+├── assets/                     # 纯净像素精灵图条与背景材质（已剔除全部旧版死代码）
+├── tests/                      # 10 个 Playwright / 单元测试套件（已同步更新至 src/）
+├── scripts/                    # 本地服务、切帧校验与无头 50 关通关模拟脚本
+├── docs/                       # v10/v11 战役与美术设计文档
+└── ART-CREDITS.md              # 完整像素素材作者与许可清单（含 pimen CC BY 4.0）
+```
 
 ## 操作方式
 
@@ -48,19 +59,16 @@ v11「十座王庭」涵盖 **5 大地貌 × 10 大关 × 5 小关 = 50 关连�
 npm start
 # 打开 http://127.0.0.1:4173/starhop-expedition/
 
-# 或在 starhop-expedition 目录单独启动与运行 Playwright 回归测试
+# 无头自动化三武器试炼 & 50 关连续通关校验（零依赖）
 cd starhop-expedition
-npm start
+node scripts/playtest-trial.mjs
+node scripts/playtest-campaign.mjs
+
+# 完整 Playwright 浏览器回归测试
 npm install
 npm test
-node scripts/playtest-trial.mjs
 ```
-
-## 目录瘦身说明与素材鸣谢
-
-- 本合集目录收录干净的 **v11 核心可玩版、模块化源码、设计文档与 Playwright 测试套件**（约 19.1 MB），剔除了原开发工作区中的历史旧版大 ZIP（~498 MB）、A3 印刷海报与参赛临时脚本；经典多人版 v5.2.22 可通过上方链接直达体验。
-- 完整像素素材作者、来源与许可（含 pimen **CC BY 4.0** 署名、LuizMelo / ansimuz / Pixel Frog CC0、Anokolisa / Szadi art. 条款）见 [`ART-CREDITS.md`](./ART-CREDITS.md) 与 [`docs/CREDITS.md`](../docs/CREDITS.md)。
 
 ---
 
-[← 返回作品集首页](../README.md) · [素材与许可总览](../docs/CREDITS.md)
+[← 返回作品集首页](../README.md) · [源码架构说明](./src/README.md) · [素材与许可总览](../docs/CREDITS.md)

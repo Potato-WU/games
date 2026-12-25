@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { JA } from '../assets/game-core.js';
+import { JA } from '../src/game-core.js';
 
 function trial(weapon = 'blade') {
   const g = new JA(); g.start({ seed: 42, modifier: 'standard', weapon });
@@ -91,7 +91,7 @@ test('new sprite strips load and the forest trial renders without browser errors
   page.on('pageerror', e => errors.push(e.message));
   page.on('response', r => { if (r.url().includes('ashen-cloister') && !r.ok()) missing.push(r.url()); });
   await page.setViewportSize({ width: 1440, height: 1000 }); await page.goto('/');
-  const loaded = await page.evaluate(async () => (await import('/assets/forest-art.js')).forestSpritesReady);
+  const loaded = await page.evaluate(async () => (await import('/src/forest-art.js')).forestSpritesReady);
   expect(loaded).toHaveLength(17); expect(loaded.every(Boolean)).toBe(true);
   await page.getByRole('button', { name: /开启试炼/ }).click();
   await page.getByRole('button', { name: /我明白了，开始试炼/ }).click();

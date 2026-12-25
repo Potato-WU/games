@@ -1,0 +1,11 @@
+{
+  "name": "vangogh-duo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "《拯救梵高》双人版（Saving Van Gogh Co-op）— Three.js 同屏双人协作源码与单页构建工具",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "verify": "node scripts/build.mjs --check"
+  }
+}

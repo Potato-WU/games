@@ -1,4 +1,4 @@
-import { JA } from '../assets/game-core.js';
+import { JA } from '../src/game-core.js';
 export function playCampaign(weapon='blade',seed=42,chapterStart=0){
  const g=new JA();g.start({weapon,seed,modifier:'standard',mode:'campaign',chapterStart});const floors=[];let last=-1;
  let parries=0,hits=0;const receive=g.receiveAttack;g.receiveAttack=function(a){const r=receive.call(this,a);if(r.result==='parried')parries++;if(r.result==='hurt')hits++;return r;};

@@ -1,0 +1,75 @@
+#duetUI,#pHome{--ink:#153d3d;--umber:#432d1a;--cream:#fff6dd;--gold:#ffe19a;--brush:WindJournal,KaiTi,"Kaiti SC",serif;--face:WindMarker,"Microsoft YaHei",sans-serif;--edge:max(3.4vw,env(safe-area-inset-left),12px);--row:max(3.1vh,env(safe-area-inset-top),9px);--base:max(3.3vh,env(safe-area-inset-bottom),12px);color:var(--umber);font:400 clamp(14px,min(1.5vw,2.7vh),29px)/1.35 var(--face)}
+#duetUI,#atrium,#racePaper,#pScene{position:fixed;inset:0;pointer-events:none;z-index:12}
+#duetUI button,#pSheet,#pContent input{pointer-events:auto}
+#duetUI button:focus-visible{outline:2px solid #da923f;outline-offset:3px}
+#duetUI button{white-space:nowrap}
+#duetUI button:hover{filter:brightness(1.06)}
+body.paired #game :is(#memoryGate,#readOpening,#hallBottom,#myJourney,#journal,#footShade,.wallScore,.hallCheck,#pause){display:none!important}
+body.paired #game #museum .work .wallText b{font-family:GalleryDisplay,Georgia,serif}
+body.paired #game #museum .work[aria-pressed="true"] .mould{box-shadow:0 0 0 2px #ffe3a0,0 4px 13px #4a2d18a3,0 0 26px #ffde9b80}
+body.paired #game.inMuseum nav{right:var(--m);z-index:10}
+#pHead,#pActions,#chooseArt,#pMore,#pHome{position:fixed;display:flex;align-items:center;gap:.82em;z-index:3}
+#pHead{left:var(--edge);top:var(--row);height:clamp(36px,5.7vh,62px)}
+#pInvite{gap:.55em;font-size:1.14em;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+#pInvite svg{width:1.38em;height:1.25em}
+#pCompanion{border-left:1px solid #805f4080;padding-left:.9em;font-size:.88em}
+#stepFloor{position:absolute;left:0;right:0;top:58%;bottom:0;width:100%;touch-action:none;cursor:ew-resize}
+#feet i{position:absolute;display:block;background:radial-gradient(ellipse,#3720119e,transparent 64%);transform:translate(-50%,-50%);height:4.2vh;width:17vh}
+#pActions,#chooseArt,#pMore,#pHome{bottom:var(--base)}
+#pActions,#pHome{left:var(--edge)}
+#pActions{gap:1em}
+#pActions button,#pMore,#pHome,#pStop{color:#fff6dc;gap:.39em;text-shadow:0 2px 4px #391707;filter:drop-shadow(0 1px 2px #281300aa);height:2.7em}
+#duetUI #pActions button:hover,#duetUI #pMore:hover{filter:drop-shadow(0 1px 2px #281300aa);color:#ffe191}
+#pActions svg,#pMore svg{width:1.37em;height:1.37em}
+#pMore{right:var(--edge)}
+#chooseArt{left:50%;transform:translateX(-50%);gap:.78em}
+#chooseArt button{color:var(--ink);background:#fff7e8e8;box-shadow:0 3px 8px #40220e40,inset 0 0 0 1px #ab8c6482;height:2.8em;width:2.8em;border-radius:50%}
+#chooseArt svg{width:62%;height:auto}
+#chooseArt #pEnter,.pairButtons .psMain{background:#143e3e;color:#fff6d9;padding:0 1.44em;border-radius:2em;width:auto;min-width:6.4em;font-size:1.14em;height:2.5em;box-shadow:0 2px 7px #47280733,inset 0 0 0 1.5px #bd945c;letter-spacing:.04em}
+#pEnter:disabled{opacity:.75}
+#letterFly,#greeting{position:fixed;z-index:4;pointer-events:none}
+#letterFly{width:2.15em;height:1.62em;filter:drop-shadow(0 4px 4px #61432156)}
+#greeting{background:#fff7e6f5;padding:.45em .89em;box-shadow:0 2px 5px #66320d35;border-radius:1em 1em 1em .13em;transform:translate(-50%,-100%);font:.99em var(--brush);width:max-content;max-width:80vw}
+#pMsg,#windLine,#pText,#finishWord{position:fixed;left:50%;transform:translateX(-50%);text-align:center;z-index:17;width:max-content;max-width:90vw;pointer-events:none}
+#pMsg{bottom:17%;background:#103432ed;color:var(--cream);padding:.52em 1em;border-radius:5px;box-shadow:0 1px 5px #10151030}
+#pSheet{border:1px solid #b99b6a;outline:1px solid #957a4b69;outline-offset:-.58em;width:min(92vw,36em);max-height:90dvh;overflow:auto;margin:auto;touch-action:pan-y;padding:2em 2.45em;color:var(--umber);background:radial-gradient(ellipse at 60% 30%,#fff9e8,#f0e1c3);box-shadow:0 14px 70px #10201d63;font:inherit}
+#pSheet::backdrop{background:#13191870;backdrop-filter:blur(3px)}
+#pClose{position:absolute;right:.69em;top:.48em;width:1.5em;height:1.5em;font-size:1.68em}
+#pHeading{margin:.19em 0 .46em;font:400 1.93em var(--brush);color:var(--ink)}
+#pContent p{line-height:1.72;margin:.55em 0}
+#pContent small{font-size:.86em;color:#795430}
+#pContent input{background:transparent;color:var(--ink);font:inherit;border:none;border-bottom:1px solid #936e3c;padding:.35em .7em;width:10em;user-select:text;-webkit-user-select:text}
+.pairButtons{display:flex;align-items:center;gap:1em;flex-wrap:wrap;justify-content:flex-end;margin-top:1.22em}
+.pairButtons button{padding:.6em .32em}
+#pQR{float:right;width:min(32%,22vh);margin:0 .35em .5em .8em}
+#pContent .canCopy{user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
+.pChoices{display:flex;gap:.32em;justify-content:space-between}
+.pChoices button{gap:.46em;flex-direction:column;padding:.4em .26em}
+.pChoices i{width:2.27em;height:2.2em;background:var(--swatch);clip-path:polygon(0 19%,78% 8%,93% 23%,97% 41%,72% 47%,94% 99%,61% 92%,43% 59%,20% 100%,3% 84%,26% 50%,5% 49%)}
+.pChoices button[aria-pressed=true]{border-bottom:2px solid #a75e20}
+#pZoom{position:fixed;z-index:16;overflow:hidden;box-shadow:0 0 32px #d1a05866}
+#pZoom img{width:100%;height:100%;object-fit:cover}
+#pText{bottom:17%;color:var(--cream);text-shadow:0 2px 7px #142825,0 3px 28px #071826;font:1.8em var(--brush)}
+#pScene{display:grid;place-items:center;pointer-events:auto;background:radial-gradient(ellipse at 30% 40%,#304b48,#102b35);color:var(--cream);overflow:auto;touch-action:pan-y;z-index:15}
+#pScene:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0e2c3959,#0d2a36ef),var(--scene) center/cover;opacity:.24}
+#pScene article{position:relative;width:88%;max-width:68em;display:grid;grid-template-columns:1.23fr 1fr;align-items:center;gap:5.5%;padding:1.1em 0}
+#pScene figure{margin:0}
+#pScene img,#pScene canvas{position:static;display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;filter:drop-shadow(0 5px 9px #07151361)}
+#pScene h2{font:400 2.08em var(--brush);margin:.4em 0}
+#pScene p{line-height:1.63;margin:.5em 0}
+#pScene small,#pScene figcaption{color:var(--gold);line-height:1.6}
+#pScene figcaption{margin-top:.58em;text-align:center}
+#pScene .pairButtons{justify-content:flex-start}
+#pScene .psMain{background:var(--gold);color:#142f31}
+body.paired #game :is(#mission,#clue,#receipt,#wash,#paints,#keys){display:none!important}
+#line #friendMark{position:absolute;top:5px;transform:translateX(-50%) rotate(45deg);height:9px;width:9px;border:1px solid #fff9df;box-shadow:0 1px 4px #14261c88;transition:left .09s linear}
+#windLine{top:max(11vh,52px);color:var(--cream);text-shadow:0 1px 4px #001b21;padding:.24em .82em;border-radius:.22em;font-size:.9em;background:#163638b5}
+#pStop{position:fixed;left:var(--edge);bottom:var(--base);background:#14373cc9;padding:0 1em;border:1px solid #ffeca76b;border-radius:2em}
+#finishWord{top:32%;color:var(--cream);font:1.8em var(--brush);text-shadow:0 2px 4px #102328,0 3px 15px #112427}
+#pHome{font-size:14px;padding:0 .95em;border-radius:2em;background:#193f3e}
+@media(max-height:540px),(max-width:880px){#duetUI{--edge:max(2.5vw,env(safe-area-inset-left),10px);font-size:clamp(12px,1.75vw,16px)}#pActions{gap:.74em}#pSheet{padding:1.5em 1.85em}#pScene article{width:91%;gap:4%}#pScene .pairButtons{margin-top:.8em}#pScene h2{margin:.15em 0}#windLine{top:16%}}
+@media(max-height:540px) and (orientation:landscape){#duetUI{--base:2.7vh}#pHead{top:2vh}#pActions button{flex-direction:column;gap:.1em}#pActions{gap:1.1em}#pActions svg{height:1.46em;width:1.46em}#pScene{font-size:min(3.7vh,1.9vw)}#chooseArt{gap:.58em}#greeting{font-size:1.05em}#pMsg{bottom:19%}}
+@media(orientation:portrait){#duetUI{font-size:clamp(13px,3.5vw,20px);--base:max(3.7vh,env(safe-area-inset-bottom))}#pCompanion{display:none}#chooseArt{bottom:calc(var(--base) + 3.75em)}#pActions{gap:1.3em}#pScene article{grid-template-columns:1fr;gap:1em}#pScene img,#pScene canvas{max-height:40vh}#pSheet{padding:1.6em}#pMsg{bottom:24%}#pActions button{gap:.19em}#windLine{top:17%}#pText{font-size:1.48em}#pHome{bottom:1%;font-size:11px}}
+@media(max-width:600px) and (orientation:landscape){#pCompanion{display:none}#pActions{gap:.68em}#pMore{font-size:.94em}#chooseArt #pEnter{font-size:1.04em}}
+@media(pointer:coarse){#pStop{bottom:auto;top:32%;font-size:.9em;padding:0 .6em;height:2.25em}}
+

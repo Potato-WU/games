@@ -1,7 +1,7 @@
 import { test,expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
-import { JA } from '../assets/game-core.js';
-import { vfxFrame } from '../assets/combat-vfx.js';
+import { JA } from '../src/game-core.js';
+import { vfxFrame } from '../src/combat-vfx.js';
 
 function game(){const g=new JA();g.start({seed:42,weapon:'blade',modifier:'standard'});return g;}
 
@@ -49,7 +49,7 @@ test('shield and new effects load on desktop and mobile and render without error
   const errors=[],missing=[];page.on('pageerror',e=>errors.push(e.message));
   page.on('response',r=>{if(r.url().includes('ashen-vfx')&&!r.ok())missing.push(r.url());});
   await page.setViewportSize({width:1440,height:1000});await page.goto('/');
-  const loaded=await page.evaluate(async()=>(await import('/assets/combat-vfx-art.js')).combatVfxReady);
+  const loaded=await page.evaluate(async()=>(await import('/src/combat-vfx-art.js')).combatVfxReady);
   expect(loaded).toHaveLength(7);expect(loaded.every(Boolean)).toBe(true);
   await page.getByRole('button',{name:/开启试炼/}).click();await page.getByRole('button',{name:/我明白了，开始试炼/}).click();
   await page.evaluate(async()=>{

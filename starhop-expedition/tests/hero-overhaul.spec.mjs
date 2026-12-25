@@ -1,9 +1,9 @@
 import { test,expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
-import { JA,qe } from '../assets/game-core.js';
-import { selectHeroPose,weaponMuzzle } from '../assets/hero-animation.js';
-import { upgradeChoices } from '../assets/run-systems.js';
-import { hasClearSight,canScheduleAttack } from '../assets/encounter-rules.js';
+import { JA,qe } from '../src/game-core.js';
+import { selectHeroPose,weaponMuzzle } from '../src/hero-animation.js';
+import { upgradeChoices } from '../src/run-systems.js';
+import { hasClearSight,canScheduleAttack } from '../src/encounter-rules.js';
 
 function trial(weapon='blade'){const g=new JA();g.start({seed:42,weapon,modifier:'standard'});g.state.transition=0;return g;}
 const tick=(g,input={},n=1)=>{for(let i=0;i<n;i++)g.update(1/120,input);};
@@ -124,7 +124,7 @@ test('sight blockers and nearby ranged commitments prevent unfair simultaneous s
 
 test('new hero and HUD load in the live game and the forge offers selectable mutations',async({page})=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/');
-  const loaded=await page.evaluate(async()=>(await import('/assets/hero-art.js')).heroArtReady);expect(loaded.every(Boolean)).toBe(true);expect(loaded).toHaveLength(7);
+  const loaded=await page.evaluate(async()=>(await import('/src/hero-art.js')).heroArtReady);expect(loaded.every(Boolean)).toBe(true);expect(loaded).toHaveLength(7);
   await page.getByRole('button',{name:/开启试炼/}).click();await page.getByRole('button',{name:/我明白了，开始试炼/}).click();
   await expect(page.locator('#health-value')).toHaveText('100 / 100');
   const shell=await page.locator('.game-shell').boundingBox(),tools=await page.locator('.hud > .run-hud').boundingBox();

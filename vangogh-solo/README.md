@@ -1,6 +1,7 @@
 # 拯救梵高 · 单人版（Saving Van Gogh — Solo）
 
 > **浏览器在线直玩**：https://potato-wu.github.io/games/vangogh-solo/  
+> **模块化源码目录**：[`src/`](./src/README.md)（支持 `npm run build` 字节级重建 `index.html`）  
 > **抖音互动空间正式上线 ID**：`tt48013ebcd6769bc121`
 
 ![拯救梵高 3D 画廊主画面](../showcase/vangogh-solo/cover.jpg)
@@ -36,19 +37,33 @@
 
 <img src="../showcase/vangogh-solo/qr-douyin.png" alt="拯救梵高单人版抖音线上码" width="160" />
 
-## 技术特性与目录结构
+## 源码结构与可复现构建
 
-- **零外部网络请求**：单页离线轻交互架构（抖音提审 ZIP 7.33 MB / 展开 8.7 MB），脚本、字体与音频全部内嵌，仅通过相对路径加载 6 张本地 WebP 画作纹理。
-- **许可说明**：Three.js（MIT）、内嵌字体遵循 SIL OFL 1.1（见 [`OFL.txt`](./OFL.txt)），总览见 [`docs/CREDITS.md`](../docs/CREDITS.md)。
+所有源码已从单页产物中按功能清晰拆分为可读模块，GitHub 网页端可直接高亮阅览每一行代码；根目录 `index.html` 可通过零依赖脚本 100% 字节级复现（SHA-256 一致）：
 
 ```text
 vangogh-solo/
-├── index.html          # 原生 Three.js 离线单页主程序（4.69 MB）
-├── OFL.txt             # SIL Open Font License 1.1
-├── media/              # 6 张本地 WebP 纹理（museum / letter / wheat / river / bedroom / sky）
-└── README.md
+├── index.html                  # 生产离线单页（0 外部网络请求，可由 npm run build 重建）
+├── package.json                # npm run build / npm run verify
+├── scripts/
+│   └── build.mjs               # 零依赖确定性构建与 SHA-256 校验脚本
+├── src/                        # 完整可读模块化源码（详见 src/README.md）
+│   ├── index.template.html     # HTML 骨架
+│   ├── styles/                 # 6 个业务样式 + 2 个独立隔离的嵌入式字体 CSS
+│   ├── vendor/three.r160.min.js
+│   ├── assets/soundbank.js     # 独立隔离的内嵌 Ogg 音效库
+│   ├── game/                   # 11 个按功能拆分的原生 JS 源码模块（01~11）
+│   └── douyin-bridge.js        # 抖音互动空间开放能力桥接
+├── media/                      # 6 张本地 WebP 画作纹理
+└── OFL.txt                     # SIL Open Font License 1.1
+```
+
+```bash
+cd vangogh-solo
+npm run verify   # 校验 src/ 重建产物与 index.html 字节级完全一致
+npm run build    # 修改 src/ 后重新打包离线单页 index.html
 ```
 
 ---
 
-[← 返回作品集首页](../README.md) · [切换到双人同屏版 →](../vangogh-duo/README.md)
+[← 返回作品集首页](../README.md) · [源码架构说明](./src/README.md) · [切换到双人同屏版 →](../vangogh-duo/README.md)

@@ -1,11 +1,13 @@
 {
   "name": "potato-wu-games",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "吴杰涛（Potato-WU）四大核心 Web 游戏作品集：西行·迷踪 V8.4.0、拯救梵高单人版、拯救梵高双人版、星跃远征：天仪突围 v11",
+  "description": "吴杰涛（Potato-WU）四大核心 Web 游戏作品集与模块化源码：《西行·迷踪》V8.4.0、《拯救梵高》单人/双人版、《星跃远征：天仪突围》v11",
   "type": "module",
   "scripts": {
     "start": "node scripts/serve.mjs",
-    "dev": "node scripts/serve.mjs"
+    "dev": "node scripts/serve.mjs",
+    "build:vangogh": "node vangogh-solo/scripts/build.mjs && node vangogh-duo/scripts/build.mjs",
+    "verify": "node scripts/verify-all.mjs"
   }
 }

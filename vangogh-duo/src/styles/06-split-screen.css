@@ -1,0 +1,15 @@
+
+ #side0,#side1,#postWind,#kidWind,#postButtons{display:none}
+ .twoHands #pMore{display:none}
+ .twoHands #postButtons{position:fixed;right:var(--edge);bottom:var(--base);display:flex;gap:.6em;z-index:5}
+ #postButtons button{color:#fff8df;text-shadow:0 2px 3px #321509;min-height:44px;min-width:38px;filter:drop-shadow(0 1px 3px #2f1807)}
+ .twoHands #side0,.twoHands #side1{display:block;width:50%;position:absolute;top:16%;bottom:0;pointer-events:auto;touch-action:none}
+ #side0{left:0}#side1{right:0}
+ .twoHands #postWind,.twoHands #kidWind{position:absolute;bottom:var(--base);display:flex;height:3.3em;min-height:44px;min-width:6.4em;padding:0 .9em;color:#fff4d6;border:1px solid #ffe594;border-radius:2em;box-shadow:0 2px 6px #43290775}
+ #kidWind{left:var(--edge);background:#124a41}#postWind{right:var(--edge);background:#942f21}
+ #postWind:disabled,#kidWind:disabled{background:#2a3435bd}
+ .twoHands #racePaper button[hidden]{display:none}
+ .twoHands #pStop{bottom:auto;top:32%}
+ .twoHands #game #hint{max-width:50vw}
+ @media(max-width:600px){.twoHands #postButtons{gap:0}.twoHands #pActions{gap:.65em}}
+ 

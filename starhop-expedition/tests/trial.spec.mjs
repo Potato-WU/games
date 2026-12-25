@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { JA } from '../assets/game-core.js';
-import { createTrialMap } from '../assets/trial-map.js';
+import { JA } from '../src/game-core.js';
+import { createTrialMap } from '../src/trial-map.js';
 import { playTrial } from '../scripts/playtest-trial.mjs';
 
 for (const weapon of ['blade', 'ember', 'disc']) {

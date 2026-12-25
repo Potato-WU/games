@@ -1,4 +1,4 @@
-import { JA } from '../assets/game-core.js';
+import { JA } from '../src/game-core.js';
 
 // Deterministic playthrough using normal movement, attacks, guard and jump inputs.
 // No actor teleports, health overrides, forced kills or damage multipliers.

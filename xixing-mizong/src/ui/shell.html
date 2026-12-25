@@ -1,0 +1,132 @@
+<body>
+<main>
+  <section id="home" data-phase="entering" aria-label="桃溪选角">
+    <div id="land" class="landscape"></div>
+    <div class="mist"></div>
+    <div id="shade"></div>
+    <canvas id="aura" aria-hidden="true"></canvas>
+    <canvas id="mistBehind" class="entryCanvas" aria-hidden="true"></canvas><canvas id="world" aria-label="白骨岭三维人物"></canvas><canvas id="mistFront" class="entryCanvas" aria-hidden="true"></canvas>
+    <div id="interface">
+      <header>
+        <div class="brand">
+          <div class="title">
+            <h1 aria-label="西行·迷踪"><span>西</span><span>行</span><span class="title-dot">·</span><span>迷</span><span>踪</span></h1>
+            <b class="seal">白骨岭</b>
+          </div>
+          <div class="english">JOURNEY · LOST IN THE MIST</div>
+          <p class="verse">桃溪雾起，师徒四人，双妖拦路。</p>
+        </div>
+        <div class="utility">
+          <button id="music" class="circle" aria-label="播放《踏云入岭》" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8.5 17V5.8L20 3v11.1M8.5 9.5 20 6.7"/>
+              <g fill="currentColor" stroke="none">
+                <ellipse cx="5.7" cy="17.6" rx="3.7" ry="2.8" transform="rotate(-19 5.7 17.6)"/>
+                <ellipse cx="17.2" cy="14.7" rx="3.7" ry="2.8" transform="rotate(-19 17.2 14.7)"/>
+              </g>
+            </svg>
+          </button>
+          <button class="circle sound" aria-label="静音" title="静音"></button>
+          <button class="circle" id="mixer" aria-label="音量设置" aria-expanded="false" aria-controls="volumeBox" title="音量设置">
+            <svg viewBox="0 0 28 28"><path d="M3 7h5m5 0h12M3 14h14m5 0h3M3 21h6m5 0h11"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="19.5" cy="14" r="2.5"/><circle cx="11.5" cy="21" r="2.5"/></svg>
+          </button>
+          <button id="help" class="circle" aria-label="玩法说明" title="玩法说明">
+            <svg viewBox="0 0 28 28"><path d="M8.5 9a5.7 5.7 0 1 1 9.4 4.2Q14 15.7 14 18"/><circle cx="14" cy="23" r=".8" fill="currentColor"/></svg>
+          </button>
+          <div id="volumeBox" hidden>
+            <label for="volume">总音量</label><input type="range" id="volume" min="0" max="100" value="80" step="1"><output for="volume" id="level">80%</output>
+          </div>
+        </div>
+      </header>
+      <div id="lobby">
+        <div id="roleInfo" aria-live="polite" aria-atomic="true">
+          <div class="honor"><b id="faction"></b><span id="rank"></span><i></i></div>
+          <div class="nameLine">
+            <h2 id="name"></h2>
+            <button id="recite" aria-label="重播入场" title="重播入场">
+              <svg viewBox="0 0 32 32"><path d="M3 14v4m5-8v12m5-17v22m6-19v16m5-13v10m5-7v4"/></svg>
+            </button>
+          </div>
+          <p id="bio"></p>
+          <div id="tags"></div>
+        </div>
+        <div id="actions">
+          <div id="modes" aria-label="选择开局">
+            <button data-mode="market" aria-pressed="true"><i></i>井边遭遇</button>
+            <button data-mode="relay" aria-pressed="false"><i></i>回响 60秒</button><button data-mode="journey" aria-pressed="false"><i></i>全程取经</button>
+          </div>
+          <div class="actions">
+            <button id="start" class="primary"><i></i><span>单人开局</span><i></i></button>
+            <button type="button" id="duel821"><i></i>双人联机</button><button id="archive" aria-label="角色档案" title="角色档案">
+              <svg viewBox="0 0 28 28"><path d="M6 23V5a2 2 0 0 0-4 0v3h4M4 3h17a2 2 0 0 1 2 2v15M6 23a2 2 0 0 0 2 2h15a3 3 0 0 0 3-3v-2H10v2a3 3 0 0 1-2 3M11 9h7m-7 5h5"/></svg>档案
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="carousel" aria-label="左右滑动选择角色">
+        <button class="step prev" aria-label="上一个角色"></button>
+        <button class="step next" aria-label="下一个角色"></button>
+        <button class="neighbor prev" aria-label="左侧角色"></button>
+        <button class="neighbor next" aria-label="右侧角色"></button>
+        <div id="roster" aria-label="选择角色"></div>
+      </div>
+      <div class="chapter">
+        <svg viewBox="0 0 62 35"><path d="M2 30 16 14l5 6L34 3l21 27M13 30l21-27-6 14 6-3 1 7 6 9M4 30h56M44 16l4-4 11 15"/><circle cx="16" cy="8" r="4" fill="currentColor" stroke="none"/></svg>
+        单人训练 <i></i> 白骨岭篇 <small>V8.2.1</small>
+      </div>
+    </div>
+    <div id="load" role="status">踏云而来…</div>
+  </section>
+  <canvas id="petals" aria-hidden="true"></canvas>
+  <section id="play" hidden>
+    <div id="labels"></div>
+    <div id="hud">
+      <div id="status">
+        <div class="hudPortrait"><div class="portrait"></div></div>
+        <div><div id="who"></div><div id="health"><span id="identity" hidden></span><span id="condition"></span></div></div>
+      </div>
+      <button id="mission" title="转向目标 F" aria-label="转向目标">
+        <b></b>
+        <div><i id="bearing"></i><span></span><small></small><kbd>F</kbd></div>
+      </button>
+      <div id="top"><div id="timer">04:00</div><div id="quests"><span></span><span></span><span></span></div></div>
+      <canvas id="map" width="320" height="320" aria-label="小地图，金色菱形为当前目标"></canvas>
+      <button id="pause" class="circle" aria-label="暂停" title="暂停 Esc"><svg viewBox="0 0 28 28"><path stroke-width="4" d="M10 7v14m8-14v14"/></svg></button>
+      <button id="switch8" type="button" aria-keyshortcuts="v 1 2 3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8Q2 6 4 6H7L9 3H15L17 6H20Q22 6 22 8V18Q22 20 20 20H4Q2 20 2 18Z"/><circle cx="12" cy="13" r="4"/></svg><span>第三视角</span><kbd>V</kbd></button>
+      <button id="lock8" type="button" hidden>点击锁定鼠标</button>
+      <div id="waypoint"><i></i><span></span></div>
+      <div id="toast" role="status"></div>
+      <div id="guide"></div>
+      <div id="joy"><span></span></div>
+      <div id="pad">
+        <div id="nearby"></div><button type="button" id="push81" data-key="KeyC" hidden></button>
+        <button id="jump821" type="button" data-key="KeyZ" hidden></button><button id="spell821" type="button" data-key="KeyX" hidden></button><button id="interact" data-key="KeyE"></button>
+        <button id="primary" data-key="KeyQ"></button>
+        <button id="basic" data-key="KeyJ" hidden></button>
+        <button id="travel" data-key="Space" hidden></button>
+        <button id="ultimate" data-key="KeyR" hidden></button>
+        <button id="legs" data-key="KeyC" hidden></button>
+      </div>
+      <div id="forms" aria-label="选择伪装" hidden></div>
+      <div id="progress" hidden><span></span><div><i></i></div></div>
+      <div id="hint"></div>
+      <div id="count" hidden><b></b><span></span></div>
+      <div id="hurt"></div>
+    </div>
+  </section>
+  <section id="dialog" hidden>
+    <article role="dialog" aria-modal="true" aria-labelledby="heading">
+      <div class="crest">西行·迷踪</div>
+      <h2 id="heading"></h2>
+      <div id="explain"></div>
+      <footer id="options"></footer>
+      <nav id="social" aria-label="作品互动" hidden>
+        <button data-social="favorite">收藏作品</button>
+        <button data-social="follow">关注作者</button>
+        <button data-social="share">分享开局</button>
+      </nav>
+      <div id="notice" role="status"></div>
+    </article>
+  </section>
+<div id="wire821" hidden role="status"></div></main>
+<noscript>请允许浏览器运行 JavaScript。</noscript>

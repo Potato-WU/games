@@ -1,9 +1,9 @@
 import { test,expect } from '@playwright/test';
-import { JA,qe } from '../assets/game-core.js';
-import { CHAPTERS,BIOMES } from '../assets/campaign-data.js';
-import { createCampaignMap } from '../assets/campaign-map.js';
-import { BOSS_MOVES } from '../assets/campaign-boss.js';
-import { validCampaignSave } from '../assets/campaign-runtime.js';
+import { JA,qe } from '../src/game-core.js';
+import { CHAPTERS,BIOMES } from '../src/campaign-data.js';
+import { createCampaignMap } from '../src/campaign-map.js';
+import { BOSS_MOVES } from '../src/campaign-boss.js';
+import { validCampaignSave } from '../src/campaign-runtime.js';
 import { playCampaign } from '../scripts/playtest-campaign.mjs';
 const run=(chapter=0)=>{const g=new JA();g.start({mode:'campaign',seed:42,weapon:'blade',modifier:'standard',chapterStart:chapter});return g;};
 test('50 deterministic layouts have ten boss arenas and reachable bonus stairs across five biomes',()=>{
